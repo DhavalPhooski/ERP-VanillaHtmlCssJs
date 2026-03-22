@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Attendance - SVIT Vasad</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background-color: #f9f9f9;
+        }
+
+        h2 {
+            color: #2c3e50;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background-color: white;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: center;
+        }
+
+        th {
+            background-color: #3498db;
+            color: white;
+        }
+
+
+        .controls-container {
+            display: flex;
+            gap: 20px;
+            flex-wrap: wrap;
+        }
+
+        .control-box {
+            padding: 20px;
+            background-color: white;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            flex: 1; 
+            min-width: 300px;
+        }
+
+        input {
+            padding: 10px;
+            margin-right: 10px;
+            margin-bottom: 10px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+
+        button {
+            padding: 10px 20px;
+            background-color: #2ecc71;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        button:hover {
+            background-color: #27ae60;
+        }
+
+        .back-link {
+            text-decoration: none;
+            color: #3498db;
+            font-weight: bold;
+        }
+    </style>
+</head>
+<body>
+
+    <a href="index.html" class="back-link">← Back to Main Menu</a>
+    <h2>Attendance Tracker</h2>
+
+    <table id="studentTable">
+        <thead>
+            <tr id="headerRow">
+                <th>Enrollment Number</th>
+                <th>Name</th>
+                </tr>
+        </thead>
+        <tbody id="tableBody">
+            <tr>
+                <td>230410107003</td>
+                <td>Mahek Adhyaru</td>
+            </tr>
+            <tr>
+                <td>230410107049</td>
+                <td>Anee Patel</td>
+            </tr>
+        </tbody>
+    </table>
+
+    <div class="controls-container">
+        
+        <div class="control-box">
+            <h3>1. Add a New Date</h3>
+            <input type="date" id="dateInput">
+            <button onclick="addDateColumn()">Add Date Column</button>
+        </div>
+
+        <div class="control-box">
+            <h3>2. Add New Student</h3>
+            <input type="text" id="enrollmentInput" placeholder="e.g. 230410107050">
+            <input type="text" id="nameInput" placeholder="Student Name">
+            <button onclick="addNewStudent()">Add Student</button>
+        </div>
+
+    </div>
+
+    <script>
+
+        function addDateColumn() {
+            const selectedDate = document.getElementById("dateInput").value;
+
+            if (selectedDate === "") {
+                alert("Please select a date from the calendar!");
+                return;
+            }
+
+
+            const headerRow = document.getElementById("headerRow");
+            const newHeaderCell = document.createElement("th");
+            newHeaderCell.innerHTML = selectedDate;
+            headerRow.appendChild(newHeaderCell);
+
+
+            const tableBody = document.getElementById("tableBody");
+            const rows = tableBody.getElementsByTagName("tr");
+
+
+            for (let i = 0; i < rows.length; i++) {
+                const newCell = rows[i].insertCell(); 
+                newCell.innerHTML = '<input type="checkbox">'; 
+            }
+
+
+            document.getElementById("dateInput").value = "";
+        }
+
+
+
+        function addNewStudent() {
+            const enrollmentNum = document.getElementById("enrollmentInput").value;
+            const studentName = document.getElementById("nameInput").value;
+
+            if (enrollmentNum === "" || studentName === "") {
+                alert("Please fill in both the Enrollment Number and the Name!");
+                return;
+            }
+
+            const tableBody = document.getElementById("tableBody");
+            const newRow = tableBody.insertRow();
+
+
+            const cell1 = newRow.insertCell(0);
+            const cell2 = newRow.insertCell(1);
+            cell1.innerHTML = enrollmentNum;
+            cell2.innerHTML = studentName;
+
+
+            const headerRow = document.getElementById("headerRow");
+
+            const numberOfDateColumns = headerRow.cells.length - 2; 
+
+            for (let i = 0; i < numberOfDateColumns; i++) {
+                const checkboxCell = newRow.insertCell();
+                checkboxCell.innerHTML = '<input type="checkbox">';
+            }
+
+            document.getElementById("enrollmentInput").value = "";
+            document.getElementById("nameInput").value = "";
+        }
+    </script>
+
+</body>
+</html>

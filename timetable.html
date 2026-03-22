@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html>
+<body>
+
+    <a href="index.html">Back to Main Menu</a>
+    <h2>Class Time Table</h2>
+
+    <input type="file" onchange="saveImage(event)">
+    <button onclick="deleteImage()">Delete</button>
+
+    <br><br>
+
+    <img id="myTimetable" width="90%" src="">
+
+    <script>
+       
+        if (localStorage.getItem("mySavedImage")) {
+            document.getElementById("myTimetable").src = localStorage.getItem("mySavedImage");
+        }
+
+        
+        function saveImage(event) {
+            let reader = new FileReader();
+            
+            reader.onload = function(e) {
+                let imageText = e.target.result; 
+                localStorage.setItem("mySavedImage", imageText); 
+                document.getElementById("myTimetable").src = imageText; 
+            };
+            
+            reader.readAsDataURL(event.target.files[0]);
+        }
+
+        // 3. Delete the image
+        function deleteImage() {
+            localStorage.removeItem("mySavedImage");
+            document.getElementById("myTimetable").src = ""; 
+        }
+    </script>
+
+</body>
+</html>
